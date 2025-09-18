@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  kona-payments-backend:
+    image: kona_payments_backend
+    restart: always
+    build:
+      context: /Users/Projects/konarcm/kona_payments_backend
+      dockerfile: Dockerfile
+    volumes:
+      - /home/dockerdata/konaPayments/dockervolumes/backend/logs:/process/logs
+    ports:
+      - 8090:8090
+    container_name: kona-payments-backend
+
+  kona-payments-frontend:
+    image: kona_payments_frontend
+    restart: always
+    build:
+      context: /Users/Projects/konarcm/kona_payments_frontend
+      dockerfile: Dockerfile
+    ports:
+      - 5000:3000   
+    container_name: kona_payments_frontend
+
+  

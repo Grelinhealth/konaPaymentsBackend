@@ -1,0 +1,643 @@
+app.use("/api/v1/insuranceVsPatient", insuranceVsPatientRoutes);
+app.use("/api/v1/paymentsByAppointment", paymentsByAppoinmentRoutes);
+app.use("/api/v1/paymentsByCpt", paymentsByCptRoutes);
+app.use("/api/v1/paymentsByInsurance", paymentsByInsuranceRoutes);
+app.use("/api/v1/paymentsByProvider", paymentsByProviderRoutes);
+app.use("/api/v1/providerPatient", providerPatientRoutes);
+
+1. get all insuranceVsPatient
+
+url : http://localhost:8095/api/v1/insuranceVsPatient/fetchAll
+method : GET
+body : null
+response : 
+{
+    "message": "Claims retrieved successfully",
+    "insuranceVsPatientList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "payer_type": "Insurance",
+            "payer_name": "AARP",
+            "provider": "Kohn, Jeffrey A",
+            "patient_first_name": "ALEC",
+            "patient_last_name": "BERZACK",
+            "month": "Apr 2025",
+            "quarter": "2025Q2",
+            "year": 2025,
+            "payment": "28.41",
+            "ytd_payment": "28.41",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:57:50.000Z",
+            "modified_date": "2025-09-08T10:57:50.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "payer_type": "Insurance",
+            "payer_name": "AARP",
+            "provider": "Kohn, Jeffrey A",
+            "patient_first_name": "ALICE",
+            "patient_last_name": "DICKSTEIN",
+            "month": "May 2025",
+            "quarter": "2025Q2",
+            "year": 2025,
+            "payment": "11.61",
+            "ytd_payment": "11.61",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:57:50.000Z",
+            "modified_date": "2025-09-08T10:57:50.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "payer_type": "Insurance",
+            "payer_name": "AARP",
+            "provider": "Kohn, Jeffrey A",
+            "patient_first_name": "ANGELO",
+            "patient_last_name": "VASSALLO",
+            "month": "Feb 2025",
+            "quarter": "2025Q1",
+            "year": 2025,
+            "payment": "31.61",
+            "ytd_payment": "51.82",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:57:50.000Z",
+            "modified_date": "2025-09-08T10:57:50.000Z"
+        }
+    ]
+}
+
+2. get insuranceVsPatient by id
+
+url : http://localhost:8095/api/v1/insuranceVsPatient/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Claims retrieved successfully",
+    "insuranceVsPatient": {
+        "id": 1,
+        "user_id": 1,
+        "payer_type": "Insurance",
+        "payer_name": "AARP",
+        "provider": "Kohn, Jeffrey A",
+        "patient_first_name": "ALEC",
+        "patient_last_name": "BERZACK",
+        "month": "Apr 2025",
+        "quarter": "2025Q2",
+        "year": 2025,
+        "payment": "28.41",
+        "ytd_payment": "28.41",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T10:57:50.000Z",
+        "modified_date": "2025-09-08T10:57:50.000Z"
+    }
+}
+
+3.get all paymentsByAppointment
+
+url : http://localhost:8095/api/v1/paymentsByAppointment/fetchAll
+method : GET
+body : null
+response :
+{
+    "message": "Items retrieved successfully",
+    "paymentsByApptList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "appt_type": "BLOOD PRESSURE MONITOR",
+            "appt_month": "`Jan 2025",
+            "quarter": "2025Q1",
+            "appt_year": 2025,
+            "payment": "800.78",
+            "ytd_payment": "0.00",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T12:13:25.000Z",
+            "modified_date": "2025-09-08T12:13:25.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "appt_type": "BLOOD PRESSURE MONITOR",
+            "appt_month": "Feb 2025",
+            "quarter": "2025Q1",
+            "appt_year": 2025,
+            "payment": "1375.89",
+            "ytd_payment": "6886.11",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:41:25.000Z",
+            "modified_date": "2025-09-08T10:41:25.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "appt_type": "BLOOD PRESSURE MONITOR",
+            "appt_month": "Mar 2025",
+            "quarter": "2025Q1",
+            "appt_year": 2025,
+            "payment": "585.47",
+            "ytd_payment": "6886.11",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:41:25.000Z",
+            "modified_date": "2025-09-08T10:41:25.000Z"
+        },
+        {
+            "id": 4,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "appt_type": "BLOOD PRESSURE MONITOR",
+            "appt_month": "Apr 2025",
+            "quarter": "2025Q2",
+            "appt_year": 2025,
+            "payment": "2172.89",
+            "ytd_payment": "6886.11",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:41:25.000Z",
+            "modified_date": "2025-09-08T10:41:25.000Z"
+        },
+        {
+            "id": 5,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "appt_type": "BLOOD PRESSURE MONITOR",
+            "appt_month": "May 2025",
+            "quarter": "2025Q2",
+            "appt_year": 2025,
+            "payment": "686.04",
+            "ytd_payment": "6886.11",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:41:25.000Z",
+            "modified_date": "2025-09-08T10:41:25.000Z"
+        },
+    ]
+}  
+
+
+4.get paymentsByAppoinment by id
+url : http://localhost:8095/api/v1/paymentsByAppointment/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Items retrieved successfully",
+    "paymentsByAppt": {
+        "id": 1,
+        "user_id": 1,
+        "responsible_provider": "Kohn, Jeffrey A",
+        "appt_type": "BLOOD PRESSURE MONITOR",
+        "appt_month": "`Jan 2025",
+        "quarter": "2025Q1",
+        "appt_year": 2025,
+        "payment": "800.78",
+        "ytd_payment": "0.00",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T12:13:25.000Z",
+        "modified_date": "2025-09-08T12:13:25.000Z"
+    }
+}
+
+5.get all paymentsByCpt
+url : http://localhost:8095/api/v1/paymentsByCpt/fetchAll
+method : GET
+body : null
+response : {
+    "message": "Items retrieved successfully",
+    "paymentsByCptList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "cpt_code": "33333",
+            "cpt_month": "Jun 2025",
+            "quarter": "2025Q2",
+            "cpt_year": 2025,
+            "payment": "0.30",
+            "ytd_payment": "0.30",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:42:29.000Z",
+            "modified_date": "2025-09-08T10:42:29.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "cpt_code": "36415",
+            "cpt_month": "Jan 2025",
+            "quarter": "2025Q1",
+            "cpt_year": 2025,
+            "payment": "194.58",
+            "ytd_payment": "1686.31",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:42:29.000Z",
+            "modified_date": "2025-09-08T10:42:29.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "cpt_code": "36415",
+            "cpt_month": "Feb 2025",
+            "quarter": "2025Q1",
+            "cpt_year": 2025,
+            "payment": "267.84",
+            "ytd_payment": "1686.31",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:42:29.000Z",
+            "modified_date": "2025-09-08T10:42:29.000Z"
+        },
+        {
+            "id": 4,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "cpt_code": "36415",
+            "cpt_month": "Mar 2025",
+            "quarter": "2025Q1",
+            "cpt_year": 2025,
+            "payment": "305.15",
+            "ytd_payment": "1686.31",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:42:29.000Z",
+            "modified_date": "2025-09-08T10:42:29.000Z"
+        },
+        {
+            "id": 5,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "cpt_code": "36415",
+            "cpt_month": "Apr 2025",
+            "quarter": "2025Q2",
+            "cpt_year": 2025,
+            "payment": "232.56",
+            "ytd_payment": "1686.31",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:42:29.000Z",
+            "modified_date": "2025-09-08T10:42:29.000Z"
+        },
+    ]
+}
+
+6.get paymentsByCpt by id
+url : http://localhost:8095/api/v1/paymentsByCpt/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Items retrieved successfully",
+    "paymentsByCpt": {
+        "id": 1,
+        "user_id": 1,
+        "responsible_provider": "Kohn, Jeffrey A",
+        "cpt_code": "33333",
+        "cpt_month": "Jun 2025",
+        "quarter": "2025Q2",
+        "cpt_year": 2025,
+        "payment": "0.30",
+        "ytd_payment": "0.30",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T10:42:29.000Z",
+        "modified_date": "2025-09-08T10:42:29.000Z"
+    }
+}
+
+7.get all paymentsByInsurance
+url : http://localhost:8095/api/v1/paymentsByInsurance/fetchAll
+method : GET
+body : null
+response : {
+    "message": "Items retrieved successfully",
+    "paymentsByInsuranceList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "payer_name": "AARP",
+            "responsible_provider": "Kohn, Jeffrey A",
+            "insurance_month": "Apr 2025",
+            "quarter": "2025Q2",
+            "insurance_year": 2025,
+            "payment": "28.41",
+            "ytd_payment": "28.41",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:32:02.000Z",
+            "modified_date": "2025-09-08T10:32:02.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "payer_name": "AARP",
+            "responsible_provider": "Kohn, Jeffrey A",
+            "insurance_month": "May 2025",
+            "quarter": "2025Q2",
+            "insurance_year": 2025,
+            "payment": "11.61",
+            "ytd_payment": "11.61",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:32:02.000Z",
+            "modified_date": "2025-09-08T10:32:02.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "payer_name": "AARP",
+            "responsible_provider": "Kohn, Jeffrey A",
+            "insurance_month": "Feb 2025",
+            "quarter": "2025Q1",
+            "insurance_year": 2025,
+            "payment": "31.61",
+            "ytd_payment": "51.82",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:32:02.000Z",
+            "modified_date": "2025-09-08T10:32:02.000Z"
+        },
+        {
+            "id": 4,
+            "user_id": 1,
+            "payer_name": "AARP",
+            "responsible_provider": "Kohn, Jeffrey A",
+            "insurance_month": "May 2025",
+            "quarter": "2025Q2",
+            "insurance_year": 2025,
+            "payment": "20.21",
+            "ytd_payment": "51.82",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:32:02.000Z",
+            "modified_date": "2025-09-08T10:32:02.000Z"
+        },
+    ]
+}
+
+8. get paymentsByInsurance by id
+url : http://localhost:8095/api/v1/paymentsByInsurance/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Items retrieved successfully",
+    "paymentsByInsurance": {
+        "id": 1,
+        "user_id": 1,
+        "payer_name": "AARP",
+        "responsible_provider": "Kohn, Jeffrey A",
+        "insurance_month": "Apr 2025",
+        "quarter": "2025Q2",
+        "insurance_year": 2025,
+        "payment": "28.41",
+        "ytd_payment": "28.41",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T10:32:02.000Z",
+        "modified_date": "2025-09-08T10:32:02.000Z"
+    }
+}
+
+9.get all paymentsByProvider
+url : http://localhost:8095/api/v1/paymentsByProvider/fetchAll
+method : GET
+body : null
+response : {
+    "message": "Items retrieved successfully",
+    "paymentsByProviderList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "month": "Jan 2025",
+            "quarter": "2025Q1",
+            "year": 2025,
+            "payment": "97332.20",
+            "ytd_payment": "888962.71",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:49:18.000Z",
+            "modified_date": "2025-09-08T10:49:18.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "month": "Feb 2025",
+            "quarter": "2025Q1",
+            "year": 2025,
+            "payment": "140091.74",
+            "ytd_payment": "888962.71",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:49:18.000Z",
+            "modified_date": "2025-09-08T10:49:18.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "responsible_provider": "Kohn, Jeffrey A",
+            "month": "Mar 2025",
+            "quarter": "2025Q1",
+            "year": 2025,
+            "payment": "129620.01",
+            "ytd_payment": "888962.71",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T10:49:18.000Z",
+            "modified_date": "2025-09-08T10:49:18.000Z"
+        },
+    ]
+}
+
+10.get paymentsByProvider by id
+url : http://localhost:8095/api/v1/paymentsByProvider/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Items retrieved successfully",
+    "paymentsByProvider": {
+        "id": 1,
+        "user_id": 1,
+        "responsible_provider": "Kohn, Jeffrey A",
+        "month": "Jan 2025",
+        "quarter": "2025Q1",
+        "year": 2025,
+        "payment": "97332.20",
+        "ytd_payment": "888962.71",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T10:49:18.000Z",
+        "modified_date": "2025-09-08T10:49:18.000Z"
+    }
+}
+
+11. get all providerPatient
+url : http://localhost:8095/api/v1/providerPatient/fetchAll
+method : GET
+body : null
+response :
+{
+    "message": "Items retrieved successfully",
+    "providerPatientList": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "ticket": "HJM008616",
+            "appt_type": "CONCIERGE FOLLOW UP",
+            "patient_id": "36599",
+            "dos": "2025-01-07",
+            "responsible_provider": "Mitnick MD, Hal",
+            "resource": "Mitnick MD, Hal",
+            "supervising": "Mitnick MD, Hal",
+            "cpt_code": "99214",
+            "units": 1,
+            "total_fee": "142.89",
+            "payer_name": "MEDICARE",
+            "payer_type": "Insurance",
+            "payment": "0.00",
+            "adjustment": "0.82",
+            "pat_balance": "0.00",
+            "ins_balance": "0.00",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T11:30:36.000Z",
+            "modified_date": "2025-09-08T11:30:36.000Z"
+        },
+        {
+            "id": 2,
+            "user_id": 1,
+            "ticket": "HJM008616",
+            "appt_type": "CONCIERGE FOLLOW UP",
+            "patient_id": "36599",
+            "dos": "2025-01-07",
+            "responsible_provider": "Mitnick MD, Hal",
+            "resource": "Mitnick MD, Hal",
+            "supervising": "Mitnick MD, Hal",
+            "cpt_code": "99214",
+            "units": 1,
+            "total_fee": "142.89",
+            "payer_name": "AARP",
+            "payer_type": "Insurance",
+            "payment": "142.07",
+            "adjustment": "0.00",
+            "pat_balance": "0.00",
+            "ins_balance": "0.00",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T11:30:36.000Z",
+            "modified_date": "2025-09-08T11:30:36.000Z"
+        },
+        {
+            "id": 3,
+            "user_id": 1,
+            "ticket": "HJM008617",
+            "appt_type": "EXTENDED OFFICE VISIT",
+            "patient_id": "36165",
+            "dos": "2025-01-07",
+            "responsible_provider": "Mitnick MD, Hal",
+            "resource": "Mitnick MD, Hal",
+            "supervising": "Mitnick MD, Hal",
+            "cpt_code": "36415",
+            "units": 1,
+            "total_fee": "3.00",
+            "payer_name": "Lukash Cohen MD, Barbara",
+            "payer_type": "Patient",
+            "payment": "3.00",
+            "adjustment": "0.00",
+            "pat_balance": "0.00",
+            "ins_balance": "0.00",
+            "created_by": "Admin",
+            "modified_by": "Admin",
+            "created_date": "2025-09-08T11:30:36.000Z",
+            "modified_date": "2025-09-08T11:30:36.000Z"
+        },
+    ]
+}
+
+12. get providerPatient by id
+url : http://localhost:8095/api/v1/providerPatient/fetchById/1
+method : GET
+body : null
+response : 
+{
+    "message": "Items retrieved successfully",
+    "providerPatient": {
+        "id": 1,
+        "user_id": 1,
+        "ticket": "HJM008616",
+        "appt_type": "CONCIERGE FOLLOW UP",
+        "patient_id": "36599",
+        "dos": "2025-01-07",
+        "responsible_provider": "Mitnick MD, Hal",
+        "resource": "Mitnick MD, Hal",
+        "supervising": "Mitnick MD, Hal",
+        "cpt_code": "99214",
+        "units": 1,
+        "total_fee": "142.89",
+        "payer_name": "MEDICARE",
+        "payer_type": "Insurance",
+        "payment": "0.00",
+        "adjustment": "0.82",
+        "pat_balance": "0.00",
+        "ins_balance": "0.00",
+        "created_by": "Admin",
+        "modified_by": "Admin",
+        "created_date": "2025-09-08T11:30:36.000Z",
+        "modified_date": "2025-09-08T11:30:36.000Z"
+    }
+}
+
+13. insurance vs patient dashboard count
+url : http://localhost:8095/api/v1/insuranceVsPatient/dashboardCount
+method : GET
+body : null
+response : 
+{
+    "message": "Claims retrieved successfully",
+    "insuranceVsPatientList": [
+        {
+            "totalRecords": 9874,
+            "insuranceRecords": "6131",
+            "patientRecords": "3743",
+            "totalPayments": "3607550.63",
+            "insurancePayments": "985859.51",
+            "patientPayments": "2621691.12"
+        }
+    ]
+}
+
+14. provider patient dashboard count
+url : http://localhost:8095/api/v1/providerPatient/dashboardCount
+method : GET
+body : null
+response : 
+{
+    "message": "Claims retrieved successfully",
+    "providerPatientList": [
+        {
+            "totalRecords": 23090,
+            "totalCharges": "8583285.12",
+            "totalPayments": "3607550.63",
+            "patientBalance": "53169.00",
+            "insuranceBalance": "41856.40"
+        }
+    ]
+}
